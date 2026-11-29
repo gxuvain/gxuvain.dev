@@ -258,14 +258,14 @@ export const update = (model: Model, message: Message) =>
 const routeTitle = (route: AppRoute): string =>
   AppRoute.match(route, {
     Home: () => "gxuvain.dev",
-    About: () => "About | gxuvain.dev",
-    Blog: () => "Blog | gxuvain.dev",
+    About: () => "About :: gxuvain.dev",
+    Blog: () => "Blog :: gxuvain.dev",
     Post: ({ slug }) =>
       Option.match(findPostBySlug(slug), {
-        onNone: () => "Not Found | gxuvain.dev",
-        onSome: post => `${post.frontmatter.title} | gxuvain.dev`,
+        onNone: () => "Not Found :: gxuvain.dev",
+        onSome: post => `${post.frontmatter.title} :: gxuvain.dev`,
       }),
-    NotFound: () => "Not Found | gxuvain.dev",
+    NotFound: () => "Not Found :: gxuvain.dev",
   })
 
 const navigationView = (h: HtmlBuilder<Message>): Html =>
